@@ -34,7 +34,7 @@ public static class ServiceCollectionApplicationInsightsExtension
                 {
                     // Option A: set env var APPLICATIONINSIGHTS_CONNECTION_STRING (recommended in Azure),
                     // Option B: set connection string here:
-                    o.ConnectionString = config.GetValue<string>("Azure:AppInsights:ConnectionString");
+                    o.ConnectionString = config["Azure:AppInsights:ConnectionString"];
 
                     // Optional sampling ratio; the distribution default applies when absent or invalid.
                     var samplingRatio = config.GetValue<float?>("Azure:AppInsights:SamplingRatio");
