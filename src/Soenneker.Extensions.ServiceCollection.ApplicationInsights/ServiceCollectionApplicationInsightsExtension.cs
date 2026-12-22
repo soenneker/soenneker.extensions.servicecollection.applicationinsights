@@ -23,22 +23,11 @@ public static class ServiceCollectionApplicationInsightsExtension
     /// and sampling ratios.</param>
     public static void AddApplicationInsights(this IServiceCollection services, IConfiguration config)
     {
-        const string key = "Azure:AppInsights:Enable";
-        string? setting = config[key];
-        if (setting is null)
-            return;
-
-        if (!bool.TryParse(setting, out bool enabled))
-            enabled = config.GetValue<bool>(key);
+        var enabled = config.GetValue<bool>("Azure:AppInsights:Enable");
 
         if (!enabled)
             return; // nothing to “disable tracing” anymore; just don’t register OTel.
 
-        RegisterTelemetry(services, config);
-    }
-
-    private static void RegisterTelemetry(IServiceCollection services, IConfiguration config)
-    {
         // Azure Monitor distribution: traces, metrics, and logs wired to Application Insights.
         services.AddOpenTelemetry()
                 .UseAzureMonitor(o =>
